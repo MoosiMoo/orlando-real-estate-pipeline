@@ -93,8 +93,8 @@ Expect roughly 5 to 6 months to reach a working pipeline. Slow is on purpose.
 
 ## Current Status
 
-- Phase: 0 (not started)
-- Next session: Phase 0, part 1: terminal and folders
+- Phase: 0 (Finshed)
+- Next session: Phase 1, part 1: variables
 
 ## Learning Log
 
@@ -102,3 +102,4 @@ Add one entry per session: date, what I learned, and one question I still have.
 
 | Date | Phase | What I learned (my words) | Open question |
 |---|---|---|---|
+9-24-26 | phase 0 | I learned how to correctly use git. 
