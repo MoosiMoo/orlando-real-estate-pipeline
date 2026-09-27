@@ -102,16 +102,23 @@ Add one entry per session: date, what I learned, and one question I still have.
 
 | Date | Phase | What I learned (my words) | Open question |
 |---|---|---|---|
-|9-24-26 | phase 0 | each projects get its own venv allowing for its own versions of applications not colliding with another project.
-                    venv stays out of git its machine specific, its huge, and its rebuildable. 
-                    Every new terminal window starts deactivated
+### 9-24-26 | phase 0: 
+                    -each projects get its own venv allowing for its own versions of applications not colliding with another project.
+                    -venv stays out of git its machine specific, its huge, and its rebuildable. 
+                    -Every new terminal window starts deactivated
                         go to folder and source venv/bin/activate
-                    git add - adds files for snapshot
-                    git commit -m " ..." - add your message decribing what changed in that snapshot
-                    A label (the name of the setting): user.name
-                    A value (what you're setting it to): "Tylice"   
-         | phase 1- variables | Python had an error but did not give one, most dangerous kinds of errors. 
+                    -git add - adds files for snapshot
+                    -git commit -m " ..." - add your message decribing what changed in that snapshot
+                    -A label (the name of the setting): user.name
+                    -A value (what you're setting it to): "Tylice"   
+            | phase 1: variables 
+                    -Python had an error but did not give one, most dangerous kinds of errors. 
                         Python a comma separates values so for median price 450000 should be written as so without comma
-                    when i did the math for price per sqft, i had them flipped and saw the output made no sense and flipped it automatically.
-                    In this phase also learned that using zip codes as strings is important. Math is never done with it is a label not a number. 
+                    -when i did the math for price per sqft, i had them flipped and saw the output made no sense and flipped it automatically.
+                    -In this phase also learned that using zip codes as strings is important. Math is never done with it is a label not a number. 
                         Boston zip code 02134 would lose leading zero throwing an error.
+9-27-26             the code :.2f formats numbers to show 2 decimals, :, adds thousands commas both being for display only
+                    if you use those it will not change the value just the display my pipeline depends on a specific rule in relation
+                        do all math with full values and round only at the end for display
+                    Why does this machine care if i have an open question? this log is already alot it feels like. just my temporary feelings
+                        
