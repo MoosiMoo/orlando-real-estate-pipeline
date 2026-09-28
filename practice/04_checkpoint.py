@@ -14,6 +14,6 @@ for home in homes:
     price = home["price"]
     sqft = home["sqft"]
     sqft_price = price_per_sqft(price, sqft)
+    print(f"{zip_code}: ${sqft_price:.2f} per sq ft.")
     if sqft_price >= 250:
         print("Above High") 
-    print(f"{zip_code}: ${sqft_price:.2f} per sq ft.")
