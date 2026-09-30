@@ -25,9 +25,10 @@ def yoy_change(rows, zip_code):
     change = (newest_price - year_ago_price) / year_ago_price * 100
 
     return change
-oviedo = yoy_change(rows, "32765")
-print(f"Oviedo: {oviedo:.1f}%")
 
-lake_nona = yoy_change(rows, "32827")
-print(f"Lake Nona: {lake_nona:.1f}%")
-# print(yoy_change(rows, "32765"))
+zip_codes = ["32827", "32789", "32819", "34786", "32814",
+             "32804", "32828", "32837", "32801", "34747", "32765"]
+
+for zip_code in zip_codes:
+    change = yoy_change(rows, zip_code)
+    print(f"{zip_code}:{change:.2f}%")
