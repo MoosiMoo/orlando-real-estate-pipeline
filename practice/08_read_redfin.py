@@ -22,3 +22,12 @@ last = oviedo_rows[-1]
 
 print(f"Oldest: {first['period_start']}: {first['median_sale_price']}")
 print(f"Newest: {last['period_start']}: {last['median_sale_price']}")
+
+year_ago = oviedo_rows[-13]
+print(f"Year ago: {year_ago['period_start']}: {year_ago['median_sale_price']}")
+
+newest_price = float(last["median_sale_price"])
+year_ago_price = float(year_ago["median_sale_price"])
+
+yoy_change = (newest_price - year_ago_price) / year_ago_price * 100
+print(f"Oviedo YoY change: {yoy_change:.1f}%")
