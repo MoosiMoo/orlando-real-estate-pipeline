@@ -93,8 +93,8 @@ Expect roughly 5 to 6 months to reach a working pipeline. Slow is on purpose.
 
 ## Current Status
 
-- Phase: 1 (in progress)
-- Next session: Phase 1, part 2: strings
+- Phase: 2 (mostly done), Phase 5 started
+- Next session: blank rep, then Phase 3: config.py
 
 ## Learning Log
 
@@ -121,4 +121,36 @@ Add one entry per session: date, what I learned, and one question I still have.
                     if you use those it will not change the value just the display my pipeline depends on a specific rule in relation
                         do all math with full values and round only at the end for display
                     Why does this machine care if i have an open question? this log is already alot it feels like. just my temporary feelings
-                        
+### 9-28-26 | Phase 1: lists, loops, if, functions (checkpoint)
+- A loop reads like English: "for each ONE in MANY." The name after `for`
+  is one item. The name after `in` is the whole list.
+- Inside the loop, use the one-item name, not the list name.
+  home["price"] = right. homes["price"] or homes[0] = wrong.
+- A list of dictionaries = rows of labeled data. Same shape as a CSV.
+- Dictionary rows need label: value pairs, and a comma after each row.
+- Lines inside a loop run top to bottom. Output comes out in that same order,
+  so a label goes AFTER the line it belongs under.
+- A function with `return` hands back a value. Call it: result = func(a, b)
+- Blank reps show what I actually know vs. what I only followed along with.
+
+### 9-29-26 | Phase 2: reading the Redfin CSV
+- CSV = spreadsheet saved as text. Line 1 is the header (labels),
+  every other line is one row (values).
+- csv.DictReader turns each row into a dictionary. Everything comes in as a
+  STRING, even numbers. Zip codes come in as strings for free.
+- Filter = loop + if. `if row_zip == "32765":` then .append(row) to a new list.
+- Empty list goes ABOVE the loop, or it gets reset every round.
+- Rows are not in date order. Sort with .sort(key=get_date).
+  YYYY-MM-DD dates sort correctly as text.
+- Indentation decides WHEN a line runs: under `for` = every round,
+  under `if` = only when true, left edge = once, after the loop.
+
+### 9-30-26 | Phase 2: first real metric, YoY price change
+- After sorting: [0] = oldest, [-1] = newest, [-13] = same month a year ago.
+- -13 assumes no missing months. Always check the two dates are a year apart.
+- float() turns price strings into numbers so I can do math.
+- YoY % = (new - old) / old * 100. Did it by hand first, then in code.
+- `def` only stores the recipe. Nothing runs until the function is called.
+- `return` exits the function right away. Put it after the loop, not inside it.
+- Turned it into yoy_change(rows, zip_code) and looped over all 11 zips.
+  Up: 32814 +26.9%, 32789 +18.9%, 32801 +13.5%, 34747 +5.2%. Oviedo -11.8%.                        
