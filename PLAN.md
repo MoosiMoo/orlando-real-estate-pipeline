@@ -154,3 +154,26 @@ Add one entry per session: date, what I learned, and one question I still have.
 - `return` exits the function right away. Put it after the loop, not inside it.
 - Turned it into yoy_change(rows, zip_code) and looped over all 11 zips.
   Up: 32814 +26.9%, 32789 +18.9%, 32801 +13.5%, 34747 +5.2%. Oviedo -11.8%.                        
+### 10-1-26 | Phase 3 + 5: config.py, second metric (2:03 to 2:36 PM, 33 min)
+- Blank rep #3: filter + append written clean. Append the whole row, not one field.
+- config.py at the project root holds shared settings (ZIP_CODES, REDFIN_CSV).
+  ALL CAPS = a setting. Import with: from config import ZIP_CODES, REDFIN_CSV
+- First real project file: yoy_report.py (not practice).
+- A function only sees what's passed into its parentheses. Each function
+  needs its own inputs, like every CMA needs the data + the neighborhood.
+- Months of supply = inventory / monthly sales pace.
+- BUG FOUND: Redfin homes_sold is a 90-day (3-month) total, not monthly.
+  My gut said 0.85 months made no sense for a cooling market, and I was right.
+  Fix: inventory / (homes_sold / 3). V1 had this wrong.
+- Know what every column means before trusting math on it.
+- File layout: imports, load data, functions, then the loop at the bottom.
+What the two metrics mean:
+- YoY price change: is the median sale price higher or lower than the same
+  month last year? + = prices rising, - = prices falling. Bigger number =
+  bigger move. One month's median can be skewed by which homes sold.
+- Months of supply: how long to sell all listings at the current pace.
+  Under 3 = seller's market, 3 to 6 = balanced, over 6 = buyer's market.
+  Higher supply = buyers have leverage, downward pressure on prices.
+- Together: if they agree (Baldwin Park: +26.9%, 1.8 mo) the signal is strong.
+  If they disagree (Downtown: +13.5%, 8.1 mo) dig deeper first.
+  Supply often moves first, and prices follow.

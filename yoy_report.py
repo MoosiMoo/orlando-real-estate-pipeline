@@ -43,8 +43,6 @@ def months_of_supply(rows, zip_code):
 
     return inventory/ (sold/3)
 
-print(months_of_supply(rows, "32765"))
-
 for zip_code in ZIP_CODES:
     change = yoy_change(rows, zip_code)
     supply = months_of_supply(rows, zip_code)
