@@ -17,4 +17,7 @@ for row in rows:
 conn.commit()
 count = conn.execute("SELECT COUNT(*) FROM redfin").fetchone()
 print(count[0])
+
+oviedo = conn.execute("SELECT COUNT(*) FROM redfin WHERE zip_code = '32765'").fetchone()
+print(oviedo[0])
 conn.close()
