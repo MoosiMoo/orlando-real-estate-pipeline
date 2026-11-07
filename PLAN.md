@@ -177,3 +177,22 @@ What the two metrics mean:
 - Together: if they agree (Baldwin Park: +26.9%, 1.8 mo) the signal is strong.
   If they disagree (Downtown: +13.5%, 8.1 mo) dig deeper first.
   Supply often moves first, and prices follow.
+  ### 10-28-26 | Re-entry after 4 weeks (1:04 to 1:36 PM, 32 min)
+- Blank rep #4: count_sales(sales, zip_code). Filter + append inside a
+  function, return len(matches) after the loop.
+- Read a value OUT of a row: row_zip = sale["zip_code"].
+  Writing sale = zip_code overwrites the row instead.
+- A method needs parentheses to run: matches.append(sale), not matches.append
+- A bare `return` hands back None. Return the actual value.
+- Calculating isn't showing. Nothing appears without a print.
+- Rusty after the break, but the placement (where lines go) held up.
+### 11-2-26 | Phase 5: helper function + third metric (3:26 to 3:50 PM)
+- Duplicate code = two places to fix bugs. Moved filter + sort into
+  get_zip_rows(rows, zip_code), which returns the LIST (not len).
+- yoy_change and months_of_supply now call the helper in one line.
+- Refactor check: output must be exactly the same before and after.
+- Added sale_to_list: under 100% = selling below asking, buyers negotiate.
+- % in Python is REMAINDER, not percent. Use * 100. Wrong one = silent bug.
+- f-string: one quote after f, one before ). An extra " closes it early.
+- Every zip is under 100% sale-to-list. Downtown 94.9% + 8.1 months supply
+  says buyer's market, so its +13.5% price jump is likely sales mix.
