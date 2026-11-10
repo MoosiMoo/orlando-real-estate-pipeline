@@ -1,9 +1,10 @@
-import csv
-from config import ZIP_CODES, REDFIN_CSV
+import sqlite3
+from config import ZIP_CODES, DATABASE
 
-with open(REDFIN_CSV) as file:
-    reader = csv.DictReader(file)
-    rows = list(reader)
+conn = sqlite3.connect(DATABASE)
+conn.row_factory = sqlite3.Row
+rows = conn.execute("SELECT * FROM redfin").fetchall()
+conn.close()
 
 def get_date(row):
     return row["period_start"]
