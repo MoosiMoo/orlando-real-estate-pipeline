@@ -196,3 +196,15 @@ What the two metrics mean:
 - f-string: one quote after f, one before ). An extra " closes it early.
 - Every zip is under 100% sale-to-list. Downtown 94.9% + 8.1 months supply
   says buyer's market, so its +13.5% price jump is likely sales mix.
+  ### 11-7-26 | Phase 6: SQLite (3:17 to 3:49 PM, 32 min)
+- A database is a file of tables. SQLite is built into Python: import sqlite3
+- conn = sqlite3.connect("file.db") opens it (creates it if missing).
+- CREATE TABLE IF NOT EXISTS name (col TYPE, ...): TEXT for text, REAL for decimals.
+- INSERT INTO table VALUES (...) adds a row. conn.commit() saves.
+- DELETE FROM table clears it, so reruns don't pile up duplicate rows.
+- SELECT * FROM table WHERE col = 'x' = my loop + if + append in one line.
+- SQL compares with one =. Text in SQL uses single quotes.
+- COUNT(*) counts rows. .fetchall() = all rows, .fetchone() = one row.
+- SQLite returns rows as tuples: (2,). Use [0] to get the number.
+- Placeholders: VALUES (?, ?, ?) plus a tuple of values. Never glue SQL strings.
+- Loaded all 1,881 Redfin rows into data/market.db. Count matched the CSV.
