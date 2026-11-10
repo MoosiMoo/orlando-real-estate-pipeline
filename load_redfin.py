@@ -7,13 +7,16 @@ with open(REDFIN_CSV) as file:
     rows = list(reader)
 
 conn = sqlite3.connect(DATABASE)
-conn.execute("CREATE TABLE IF NOT EXISTS redfin (zip_code TEXT, period_start TEXT, median_sale_price REAL)")
-conn.execute("DELETE FROM redfin")
+conn.execute("DROP TABLE IF EXISTS redfin")
+conn.execute("CREATE TABLE redfin (zip_code TEXT, period_start TEXT, median_sale_price REAL, active_inventory REAL, homes_sold REAL, sale_to_list_ratio REAL)")
 for row in rows:
     zip_code = row["zip_code"]
     period_start = row["period_start"]
     median = row["median_sale_price"]
-    conn.execute("INSERT INTO redfin VALUES (?, ?, ?)", (zip_code, period_start, median))
+    active = row["active_inventory"]
+    sold = row["homes_sold"]
+    sale_to_list_ratio = row["sale_to_list_ratio"]
+    conn.execute("INSERT INTO redfin VALUES (?, ?, ?, ?, ?, ?)", (zip_code, period_start, median, active, sold, sale_to_list_ratio))
 
 conn.commit()
 count = conn.execute("SELECT COUNT(*) FROM redfin").fetchone()
