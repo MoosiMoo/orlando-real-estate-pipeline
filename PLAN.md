@@ -208,3 +208,15 @@ What the two metrics mean:
 - SQLite returns rows as tuples: (2,). Use [0] to get the number.
 - Placeholders: VALUES (?, ?, ?) plus a tuple of values. Never glue SQL strings.
 - Loaded all 1,881 Redfin rows into data/market.db. Count matched the CSV.
+### 11-9-26 | Phase 6: SQL sorting + placeholders (7:01 to 7:37 PM, 36 min)
+- SELECT col1, col2 picks specific columns instead of *.
+- ORDER BY col DESC = sort newest first. LIMIT 1 = keep one row.
+  Together = my sort + [-1] in one line.
+- OFFSET 12 skips 12 rows first, so LIMIT 1 OFFSET 12 = a year back.
+- The database turned price text into numbers because the column is REAL.
+- Placeholder ? has NO quotes. '?' in quotes = the literal text "?".
+- One-item tuple needs a trailing comma: (zip_code,)
+- No match = .fetchone() returns None. None[1] crashes with
+  "'NoneType' object is not subscriptable."
+- Calling a function isn't printing it. Store the result, then print.
+- yoy_change_sql(conn, zip_code) matches my Python results for all 3 zips.
