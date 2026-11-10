@@ -20,4 +20,14 @@ print(count[0])
 
 oviedo = conn.execute("SELECT COUNT(*) FROM redfin WHERE zip_code = '32765'").fetchone()
 print(oviedo[0])
+
+newest = conn.execute("SELECT period_start, median_sale_price FROM redfin WHERE zip_code = '32765' ORDER BY period_start DESC LIMIT 1").fetchone()
+print(newest)
+
+year_ago = conn.execute("SELECT period_start, median_sale_price FROM redfin WHERE zip_code = '32765' ORDER BY period_start DESC LIMIT 1 OFFSET 12").fetchone()
+print(year_ago)
+
+change = (newest[1] - year_ago[1]) / year_ago[1] * 100
+print(f"{change:.1f}%")
+
 conn.close()
