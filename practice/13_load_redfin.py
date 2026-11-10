@@ -30,4 +30,17 @@ print(year_ago)
 change = (newest[1] - year_ago[1]) / year_ago[1] * 100
 print(f"{change:.1f}%")
 
+def yoy_change_sql(conn, zip_code):
+    newest = conn.execute(
+        "SELECT period_start, median_sale_price FROM redfin WHERE zip_code = ? ORDER BY period_start DESC LIMIT 1",
+        (zip_code,),).fetchone()
+    year_ago = conn.execute(
+        "SELECT period_start, median_sale_price FROM redfin WHERE zip_code = ? ORDER BY period_start DESC LIMIT 1 OFFSET 12",
+        (zip_code,), ).fetchone()
+    return (newest[1] - year_ago[1]) / year_ago[1] * 100
+
+for zip_code in ["32765", "32827", "32789"]:
+    change = yoy_change_sql(conn, zip_code)
+    print(f"{zip_code}: {change:.1f}%")
+
 conn.close()
