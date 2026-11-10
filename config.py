@@ -3,3 +3,4 @@ ZIP_CODES = ["32827", "32789", "32819", "34786", "32814",
 
 REDFIN_CSV = "data/redfin_market_tracker_filtered.csv"
 
+DATABASE = "data/market.db"
