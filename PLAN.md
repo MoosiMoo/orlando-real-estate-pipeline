@@ -220,3 +220,17 @@ What the two metrics mean:
   "'NoneType' object is not subscriptable."
 - Calling a function isn't printing it. Store the result, then print.
 - yoy_change_sql(conn, zip_code) matches my Python results for all 3 zips.
+### 11-10-26 | Phase 6 + 7: pipeline files + first validation (3:47 to 4:16 PM)
+- Added DATABASE = "data/market.db" to config.py.
+- load_redfin.py: real pipeline step at the root. One job: CSV into database.
+- DROP TABLE removes the table and its structure. DELETE FROM only empties
+  rows. CREATE TABLE IF NOT EXISTS won't add columns to an existing table.
+- Loaded 6 columns. INSERT needs one ? per column.
+- conn.row_factory = sqlite3.Row makes rows work like dictionaries,
+  so row["zip_code"] works and my functions didn't change.
+- yoy_report.py now reads from the database. Same output = refactor worked.
+- Pipeline: load_redfin.py, then validate.py, then yoy_report.py.
+- validate.py: for each zip, COUNT(*) with WHERE zip_code = ?
+  All 11 zips OK with 171 rows.
+- Don't reuse a name for something else: storing the query in ZIP_CODES
+  wiped out my zip list. Query goes INSIDE the loop, once per zip.
