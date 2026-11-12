@@ -234,3 +234,19 @@ What the two metrics mean:
   All 11 zips OK with 171 rows.
 - Don't reuse a name for something else: storing the query in ZIP_CODES
   wiped out my zip list. Query goes INSIDE the loop, once per zip.
+  ### 11-12-26 | Phase 7: date validation + breaking it on purpose (29 min)
+- Dates are stored YYYY-MM-DD. Excel only DISPLAYS them as month/day/year.
+  Never save the CSV from Excel (it can rewrite dates and drop zip zeros).
+- MAX(period_start) = newest month, since YYYY-MM-DD sorts as time order.
+- Check: each zip's newest month must match the whole table's newest month.
+  If not, BEHIND. A zip ending early would make its YoY compare wrong months.
+- Ask a question once if the answer never changes: `latest` goes ABOVE the loop.
+- != means "not equal."
+- The name after `for` is the loop variable. Reusing it across loops is normal.
+  Every line inside must use that SAME name. After a loop ends, the variable
+  keeps its last value (that's how 32765 leaked into the second loop).
+- In WHERE zip_code = ?, zip_code is the COLUMN. In (zip_code,) it's my variable.
+- Broke the data on purpose (deleted Oviedo's newest row). validate.py caught
+  it: 170 rows, BEHIND. Reloaded with load_redfin.py and everything was back to OK.
+- market.db is DERIVED (rebuildable from the CSV). Source-of-truth databases
+  (banks, MLS) can't be rebuilt, which is why they need backups.
