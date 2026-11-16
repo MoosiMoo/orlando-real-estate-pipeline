@@ -43,8 +43,20 @@ def sale_to_list(rows, zip_code):
     ratio = float(newest_row["sale_to_list_ratio"])
     return ratio * 100
 
+def min_max_score(value, low, high):
+    
+    return (value - low) / (high - low) * 100
+
+yoy_values = []
+for zip_code in ZIP_CODES:
+    yoy_values.append(yoy_change(rows, zip_code))
+
+low = min(yoy_values)
+high = max(yoy_values)
+
 for zip_code in ZIP_CODES:
     change = yoy_change(rows, zip_code)
     supply = months_of_supply(rows, zip_code)
     stl = sale_to_list(rows, zip_code)
-    print(f"{zip_code}: {change:.1f}%  |  {supply:.1f} months supply | {stl:.1f} % sale-to-list")
+    yoy_score = min_max_score(change, low, high)
+    print(f"{zip_code}: {change:.1f}%  |  {supply:.1f} months supply | {stl:.1f} % sale-to-list |  YoY score {yoy_score:.0f}")

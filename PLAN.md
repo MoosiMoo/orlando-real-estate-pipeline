@@ -250,3 +250,17 @@ What the two metrics mean:
   it: 170 rows, BEHIND. Reloaded with load_redfin.py and everything was back to OK.
 - market.db is DERIVED (rebuildable from the CSV). Source-of-truth databases
   (banks, MLS) can't be rebuilt, which is why they need backups.
+### 11-16-26 | Phase 8: min-max scoring (36 min, one pause)
+- Metrics have different units (%, months), so you can't add them.
+  Min-max scaling puts each on 0 to 100 first.
+- score = (value - low) / (high - low) * 100
+  Lowest zip = 0, highest = 100, everyone else in between.
+- By hand: Lake Nona = (-8.6 - -11.8) / (26.9 - -11.8) * 100 = 3.2 / 38.7 * 100 = 8.3
+- Subtracting a negative = adding: 26.9 - (-11.8) = 38.7
+- A function for one value needs no loop. The loop calls it once per zip.
+- A function needs `return` to hand back its answer.
+- min() and max() find the smallest and largest in a list. Don't name
+  variables min or max, since those are built-in tools.
+- Two loops: loop 1 collects every zip's YoY, then find low/high,
+  then loop 2 scores each zip. You can't know min/max until you've seen them all.
+- Scores are RELATIVE to my 11 zips. 100 = best of this group, not nationally.
