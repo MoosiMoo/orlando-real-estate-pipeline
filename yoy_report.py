@@ -51,12 +51,31 @@ yoy_values = []
 for zip_code in ZIP_CODES:
     yoy_values.append(yoy_change(rows, zip_code))
 
-low = min(yoy_values)
-high = max(yoy_values)
+yoy_low = min(yoy_values)
+yoy_high = max(yoy_values)
+
+supply_values = []
+for zip_code in ZIP_CODES:
+    supply_values.append(months_of_supply(rows,zip_code))
+
+supply_low  = min(supply_values)
+supply_high = max(supply_values)
+
+stl_values = []
+for zip_code in ZIP_CODES:
+    stl_values.append(sale_to_list(rows,zip_code))
+
+stl_low = min(stl_values)
+stl_high = max(stl_values)
+
+
 
 for zip_code in ZIP_CODES:
     change = yoy_change(rows, zip_code)
     supply = months_of_supply(rows, zip_code)
     stl = sale_to_list(rows, zip_code)
-    yoy_score = min_max_score(change, low, high)
-    print(f"{zip_code}: {change:.1f}%  |  {supply:.1f} months supply | {stl:.1f} % sale-to-list |  YoY score {yoy_score:.0f}")
+    yoy_score = min_max_score(change, yoy_low, yoy_high)
+    supply_score = 100 - min_max_score(supply, supply_low, supply_high)
+    stl_score = min_max_score(stl, stl_low, stl_high)
+    temperature = (yoy_score + supply_score + stl_score) / 3
+    print(f"{zip_code}: {change:.1f}%  |  {supply:.1f} months supply | {stl:.1f} % sale-to-list |  YoY score {yoy_score:.0f} | Supply score {supply_score:.0f} | STL score {stl_score:.0f} | Temp {temperature:.0f}  ")

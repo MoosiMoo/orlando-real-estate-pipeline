@@ -103,24 +103,23 @@ Add one entry per session: date, what I learned, and one question I still have.
 | Date | Phase | What I learned (my words) | Open question |
 |---|---|---|---|
 ### 9-24-26 | phase 0: 
-                    -each projects get its own venv allowing for its own versions of applications not colliding with another project.
-                    -venv stays out of git its machine specific, its huge, and its rebuildable. 
-                    -Every new terminal window starts deactivated
-                        go to folder and source venv/bin/activate
-                    -git add - adds files for snapshot
-                    -git commit -m " ..." - add your message decribing what changed in that snapshot
-                    -A label (the name of the setting): user.name
-                    -A value (what you're setting it to): "Tylice"   
-            | phase 1: variables 
-                    -Python had an error but did not give one, most dangerous kinds of errors. 
-                        Python a comma separates values so for median price 450000 should be written as so without comma
-                    -when i did the math for price per sqft, i had them flipped and saw the output made no sense and flipped it automatically.
-                    -In this phase also learned that using zip codes as strings is important. Math is never done with it is a label not a number. 
-                        Boston zip code 02134 would lose leading zero throwing an error.
-9-27-26             the code :.2f formats numbers to show 2 decimals, :, adds thousands commas both being for display only
-                    if you use those it will not change the value just the display my pipeline depends on a specific rule in relation
-                        do all math with full values and round only at the end for display
-                    Why does this machine care if i have an open question? this log is already alot it feels like. just my temporary feelings
+- each projects get its own venv allowing for its own versions of applications not colliding with another project.
+- venv stays out of git its machine specific, its huge, and its rebuildable. 
+- Every new terminal window starts deactivated
+    go to folder and source venv/bin/activate
+- git add - adds files for snapshot
+- git commit -m " ..." - add your message decribing what changed in that snapshot
+- A label (the name of the setting): user.name
+- A value (what you're setting it to): "Tylice"   
+| phase 1: variables 
+- Python had an error but did not give one, most dangerous kinds of errors. 
+    Python a comma separates values so for median price 450000 should be written as so without comma
+- when i did the math for price per sqft, i had them flipped and saw the output made no sense and flipped it automatically.
+- In this phase also learned that using zip codes as strings is important. Math is never done with it is a label not a number. 
+    Boston zip code 02134 would lose leading zero throwing an error.
+9-27-26 the code :.2f formats numbers to show 2 decimals, :, adds thousands commas both being for display only if you use those it will not change the value just the display my pipeline depends on a specific rule in relation
+  do all math with full values and round only at the end for display
+Why does this machine care if i have an open question? this log is already alot it feels like. just my temporary feelings
 ### 9-28-26 | Phase 1: lists, loops, if, functions (checkpoint)
 - A loop reads like English: "for each ONE in MANY." The name after `for`
   is one item. The name after `in` is the whole list.
@@ -264,3 +263,16 @@ What the two metrics mean:
 - Two loops: loop 1 collects every zip's YoY, then find low/high,
   then loop 2 scores each zip. You can't know min/max until you've seen them all.
 - Scores are RELATIVE to my 11 zips. 100 = best of this group, not nationally.
+### 11-18-26 | Phase 8: three scores + market temperature (3:07 to 3:34 PM, 27 min)
+- Score direction matters. Higher YoY and sale-to-list = hotter.
+  LOWER supply = hotter, so flip it: 100 - min_max_score(...)
+- Hand check: Oviedo supply (2.6 - 1.8) / (8.1 - 1.8) * 100 = 12.7, flipped = 87.3
+- Give each metric its own names (yoy_low, supply_low, stl_low).
+  Reusing low/high would overwrite the YoY range.
+- Copy-paste slip: stl_score used `change` instead of `stl`. Each score
+  line pairs with its own metric variable.
+- The variable inside a function stays inside it. Only the returned VALUE
+  comes out, and the loop stores it in its own variable.
+- Temperature = average of the three scores (equal weights, a choice I made).
+- Hottest: Baldwin Park 98. Coldest: Downtown 22. Oviedo has the worst YoY
+  but is third-hottest overall, so one metric can mislead.
