@@ -276,3 +276,19 @@ What the two metrics mean:
 - Temperature = average of the three scores (equal weights, a choice I made).
 - Hottest: Baldwin Park 98. Coldest: Downtown 22. Oviedo has the worst YoY
   but is third-hottest overall, so one metric can mislead.
+### 11-19-26 | Phase 9: first tests with pytest (6:43 to 7:13 AM, 30 min)
+- A test is code that checks my code: known inputs, known right answer.
+- Moved min_max_score into scoring.py so tests can import just the function
+  (importing yoy_report.py would run the whole report).
+- pip install pytest (into the venv). Run all tests with: pytest
+- Test functions start with test_. pytest finds them automatically.
+- return = "here's my answer" (does the work).
+  assert = "this must be true" (checks the work).
+- A test WITHOUT assert checks nothing and always passes. That's a fake pass.
+- A failing test is the alarm working. Find out WHY before changing anything.
+  Never remove assert to make a failure go away.
+- Tests: lowest = 0, highest = 100, middle (Lake Nona) = 8.3.
+  Edges pass by design, so the middle test is what proves the formula.
+- Decimals aren't exact. Use round(x, 1) == 8.3, not x == 8.3.
+- Test the function with fixed numbers, not the report. Report numbers change
+  with new data; the formula shouldn't.

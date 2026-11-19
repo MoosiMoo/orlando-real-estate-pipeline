@@ -1,5 +1,6 @@
 import sqlite3
 from config import ZIP_CODES, DATABASE
+from scoring import min_max_score
 
 conn = sqlite3.connect(DATABASE)
 conn.row_factory = sqlite3.Row
@@ -43,10 +44,6 @@ def sale_to_list(rows, zip_code):
     ratio = float(newest_row["sale_to_list_ratio"])
     return ratio * 100
 
-def min_max_score(value, low, high):
-    
-    return (value - low) / (high - low) * 100
-
 yoy_values = []
 for zip_code in ZIP_CODES:
     yoy_values.append(yoy_change(rows, zip_code))
@@ -67,8 +64,6 @@ for zip_code in ZIP_CODES:
 
 stl_low = min(stl_values)
 stl_high = max(stl_values)
-
-
 
 for zip_code in ZIP_CODES:
     change = yoy_change(rows, zip_code)
