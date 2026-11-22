@@ -292,3 +292,17 @@ What the two metrics mean:
 - Decimals aren't exact. Use round(x, 1) == 8.3, not x == 8.3.
 - Test the function with fixed numbers, not the report. Report numbers change
   with new data; the formula shouldn't.
+  ### 11-22-26 | Phase 10: one-command pipeline (9:01 to 9:21 AM, 20 min)
+- Wrapped each pipeline file's working code in def run():
+  Imports stay at the top. Existing functions stay outside run().
+- if __name__ == "__main__": run() at the left edge, bottom of the file.
+  Run the file directly and it runs. Import it and nothing runs until
+  run() is called.
+- Code outside a function runs at IMPORT time. The database read had to
+  move inside run(), or the report would read before the load refreshed it.
+- if __name__ inside run() = nothing ever starts. Keep it at the left edge.
+- run_pipeline.py: import each file, then call load_redfin.run(),
+  validate.run(), yoy_report.run(). The dot reads as "from."
+- python3 run_pipeline.py runs everything in order. Same results as by hand.
+- A -journal file next to a .db = an interrupted write. SQLite cleans it up
+  on the next run, and my database is rebuildable anyway.
