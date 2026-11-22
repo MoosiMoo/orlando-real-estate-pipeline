@@ -16,19 +16,30 @@ I can explain every line, and I understand why each piece exists.
    `data_sources.md`, `database/schema.sql`.
 7. Start with 1 zip code, then grow to 11.
 
-## How a Session Works (60 to 90 minutes)
+## How a Session Works (60 minutes)
 
-1. Recap last session in two or three sentences, from memory.
-2. Learn one new idea with a tiny example.
-3. Work it by hand on paper with a few real rows.
-4. Write the code myself.
-5. Run it and compare to the hand result.
-6. Explain it back, then add a line to the Learning Log below.
+### Part 1: Build on my own (30 min)
+1. Warm-up blank rep (5 to 10 min): rebuild something I already built,
+   from a blank file, without looking.
+2. Claude gives the GOAL, not the steps.
+3. I plan first: write the steps as comments in plain English.
+4. I write it, run it, and check: "is this what I expected?"
+5. Claude only answers questions I ask.
+   If I'm stuck 5+ minutes, I ask for a HINT first, not the answer.
+   Hint ladder: point to the line > explain the idea > show the code.
+
+### Part 2: Understand what I did (30 min)
+1. Walk through my code line by line and explain it in my own words.
+2. Claude asks "why" questions: why this line here, what if I changed it,
+   what does this value hold right now.
+3. Trace one example by hand with real values.
+4. Review my mistakes from Part 1 and what each one teaches.
+5. Claude gives the log entry, I paste it, then ONE commit (code + log).
 
 ## Pace
-
-About 2 to 3 hours a week, so 2 sessions. Most phases take 2 to 4 sessions.
-Expect roughly 5 to 6 months to reach a working pipeline. Slow is on purpose.
+- 60-minute sessions, a few days a week. Short gaps beat long ones:
+  the 4-week break cost more than any hard concept.
+- Track time: clock starts at the top of Part 1.
 
 ## Phases
 
