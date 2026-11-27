@@ -317,3 +317,22 @@ What the two metrics mean:
 - python3 run_pipeline.py runs everything in order. Same results as by hand.
 - A -journal file next to a .db = an interrupted write. SQLite cleans it up
   on the next run, and my database is rebuildable anyway.
+  ### 11-27-26 | Saving scores + market labels (5:25 to 5:54 PM, 29 min)
+- New session order: guided work first, then discuss, then practice only if useful.
+- Kept the connection open for all of run(). commit() and close() go ONCE,
+  after the loop (4 spaces). Inside the loop, close() ran after zip #1 and
+  the next round failed: "Cannot operate on a closed database."
+- scores table: DROP + CREATE, then one INSERT per zip inside the loop.
+  Pipeline: CSV → redfin table → yoy_report.py calculates (in memory)
+  → scores table (results stored, readable later).
+- The database stores full decimals. The report rounds only for display.
+- elif = "else if." Python checks in order and stops at the first true one,
+  so the >= 50 line already knows the value is under 75.
+- temperature_label(): 75+ Hot, 50 to 74 Warm, 25 to 49 Cool, under 25 Cold.
+  Even 25-point bands. No market reason for uneven cutoffs, since scores are
+  relative to my 11 zips. Even quarters are easier to explain to a client.
+- Saved the label as a TEXT column in scores.
+- Cutoff tests: check exactly at each boundary (75, 74.9, 50, 25, 24.9),
+  since that's where >= vs > matters.
+- A failing test caught the code (75) and the test (70) disagreeing.
+  Decide which one is right before changing either.
