@@ -1,7 +1,7 @@
 import sqlite3
 from config import ZIP_CODES, DATABASE
 from scoring import min_max_score
-from scoring import min_max_score, temperature_label
+from scoring import min_max_score, temperature_label, supply_label
 
 def get_date(row):
     return row["period_start"]
@@ -44,8 +44,11 @@ def run():
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     rows = conn.execute("SELECT * FROM redfin").fetchall()
+    latest = conn.execute("SELECT MAX(period_start) FROM redfin").fetchone()[0]
+    print(f"Orlando market report, data through {latest}")
+    print()
     conn.execute("DROP TABLE IF EXISTS scores")
-    conn.execute("CREATE TABLE scores (zip_code TEXT, yoy_change REAL, months_supply REAL, sale_to_list REAL, temperature REAL, label TEXT)")
+    conn.execute("CREATE TABLE scores (zip_code TEXT, yoy_change REAL, months_supply REAL, sale_to_list REAL, temperature REAL, label TEXT, as_of TEXT, market_type TEXT)")
     
     yoy_values = []
     for zip_code in ZIP_CODES:
@@ -77,10 +80,10 @@ def run():
         stl_score = min_max_score(stl, stl_low, stl_high)
         temperature = (yoy_score + supply_score + stl_score) / 3
         label = temperature_label(temperature)
+        market_type = supply_label(supply)
 
-        print(f"{zip_code}: {change:.1f}%  |  {supply:.1f} months supply | {stl:.1f} % sale-to-list |  YoY score {yoy_score:.0f} | Supply score {supply_score:.0f} | STL score {stl_score:.0f} | Temp {temperature:.0f} {label}")
-        conn.execute("INSERT INTO scores VALUES (?, ?, ?, ?, ?, ?)", (zip_code, change, supply, stl, temperature, label))
-
+        print(f"{zip_code}: {change:.1f}%  |  {supply:.1f} months supply | {stl:.1f} % sale-to-list |  YoY score {yoy_score:.0f} | Supply score {supply_score:.0f} | STL score {stl_score:.0f} | Temp {temperature:.0f} {label} | {market_type}")
+        conn.execute("INSERT INTO scores (zip_code, yoy_change, months_supply, sale_to_list, temperature, label, as_of, market_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (zip_code, change, supply, stl, temperature, label, latest, market_type))
     conn.commit()
     conn.close()
 if __name__ == "__main__":

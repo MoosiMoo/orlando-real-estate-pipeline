@@ -336,3 +336,30 @@ What the two metrics mean:
   since that's where >= vs > matters.
 - A failing test caught the code (75) and the test (70) disagreeing.
   Decide which one is right before changing either.
+  ### 12-1-26 | Practice: supply_label with elif
+- supply_label(months): under 3 Seller's market, 3 to 6 Balanced,
+  over 6 Buyer's market.
+- `x > 4 < 6` doesn't mean "between 4 and 6." Python reads it as
+  x > 4 AND 4 < 6, which is just x > 4. That put 3.5 months in Buyer's market.
+- With elif, the earlier check already handled the low end, so the next
+  line only needs the upper edge: elif months <= 6
+- "Under 3" = < 3, not <= 3. Exactly 3 is Balanced.
+- A label function takes whatever value its cutoffs are measured in.
+  Temperature cutoffs are on the 0 to 100 score scale (it's the average of
+  three scores), so it takes a score. Supply cutoffs are months, so it takes
+  months. The supply SCORE is flipped and relative, so Baldwin Park's 100
+  would wrongly come out Buyer's market.
+  ### 12-?-26 | Data date + market_type + named INSERT (guided 6:22 to 6:30)
+- Report header shows the newest data month (MAX(period_start)), so readers
+  know WHEN the numbers are from. Never assume data is current.
+- as_of column saves that date in the scores table. Found once before the
+  loop, so every zip shares it (validation confirms they all end the same month).
+- market_type = supply_label(supply): takes MONTHS, not the supply score.
+- Two labels answer different questions: label = hot vs my other zips
+  (relative), market_type = seller/buyer by the real 3-and-6 rule (absolute).
+- Named INSERT: INSERT INTO scores (col1, col2, ...) VALUES (?, ?, ...)
+  Names only, no types. Types belong in CREATE TABLE (builds the table),
+  INSERT only fills it.
+- Features come from asking "what would a client ask?" first, code second.
+  My question: "What city is that zip code?" → next: zip-to-neighborhood
+  dictionary in config.py.
