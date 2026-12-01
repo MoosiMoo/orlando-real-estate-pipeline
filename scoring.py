@@ -13,3 +13,11 @@ def temperature_label(temperature):
         return "Cool"
     else:
         return "Cold"
+
+def supply_label(months):
+    if months < 3:
+        return "Seller's market"
+    elif months <= 6:
+        return "Balanced"
+    else:
+        return "Buyer's market"
