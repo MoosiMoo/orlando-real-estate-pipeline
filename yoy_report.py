@@ -1,5 +1,5 @@
 import sqlite3
-from config import ZIP_CODES, DATABASE
+from config import ZIP_CODES, ZIP_NAMES, DATABASE
 from scoring import min_max_score
 from scoring import min_max_score, temperature_label, supply_label
 
@@ -48,7 +48,7 @@ def run():
     print(f"Orlando market report, data through {latest}")
     print()
     conn.execute("DROP TABLE IF EXISTS scores")
-    conn.execute("CREATE TABLE scores (zip_code TEXT, yoy_change REAL, months_supply REAL, sale_to_list REAL, temperature REAL, label TEXT, as_of TEXT, market_type TEXT)")
+    conn.execute("CREATE TABLE scores (zip_code TEXT, yoy_change REAL, months_supply REAL, sale_to_list REAL, temperature REAL, label TEXT, as_of TEXT, market_type TEXT, neighborhood TEXT)")
     
     yoy_values = []
     for zip_code in ZIP_CODES:
@@ -81,9 +81,10 @@ def run():
         temperature = (yoy_score + supply_score + stl_score) / 3
         label = temperature_label(temperature)
         market_type = supply_label(supply)
+        neighborhood = ZIP_NAMES[zip_code]        
 
-        print(f"{zip_code}: {change:.1f}%  |  {supply:.1f} months supply | {stl:.1f} % sale-to-list |  YoY score {yoy_score:.0f} | Supply score {supply_score:.0f} | STL score {stl_score:.0f} | Temp {temperature:.0f} {label} | {market_type}")
-        conn.execute("INSERT INTO scores (zip_code, yoy_change, months_supply, sale_to_list, temperature, label, as_of, market_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (zip_code, change, supply, stl, temperature, label, latest, market_type))
+        print(f"{zip_code} {neighborhood}: {change:.1f}%  |  {supply:.1f} months supply | {stl:.1f} % sale-to-list |  YoY score {yoy_score:.0f} | Supply score {supply_score:.0f} | STL score {stl_score:.0f} | Temp {temperature:.0f} {label} | {market_type}")
+        conn.execute("INSERT INTO scores (zip_code, yoy_change, months_supply, sale_to_list, temperature, label, as_of, market_type, neighborhood) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", (zip_code, change, supply, stl, temperature, label, latest, market_type, neighborhood))
     conn.commit()
     conn.close()
 if __name__ == "__main__":

@@ -363,3 +363,21 @@ What the two metrics mean:
 - Features come from asking "what would a client ask?" first, code second.
   My question: "What city is that zip code?" → next: zip-to-neighborhood
   dictionary in config.py.
+  ### 12-4-26 | Neighborhood names + validation gate (guided 12:45 to 1:13 PM)
+- ZIP_NAMES dictionary in config.py: "32827": "Lake Nona", etc.
+  ZIP_NAMES[zip_code] = label in, value out (same as row["zip_code"]).
+- Added the name to the report line and the scores table (neighborhood TEXT).
+- f-string prints exactly what's between the quotes. {a}{b} = no space.
+- KeyError = asked a dictionary for a label it doesn't have.
+- `in` asks without crashing: "32765" in ZIP_NAMES → True/False.
+- Third check in validate.py: every zip in ZIP_CODES has a name.
+- #at the start of a line = comment, Python ignores it. Handy for
+  switching a line off to test.
+- Validation is now a GATE: problems += 1 inside each trouble branch,
+  return problems == 0. run_pipeline only runs the report if it's True.
+- problems += 1 at the loop level counted every check, so the gate
+  would always fail. It belongs inside the branch that found trouble.
+- Broke it on purpose: removed Oviedo's name → MISSING NAME →
+  "Validation failed. Report not run." No crash.
+- GROUP BY + COUNT(*) = summary per group. Market breakdown:
+  Hot 1, Warm 4, Cool 5, Cold 1. Seller's 3, Balanced 6, Buyer's 2.
