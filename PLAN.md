@@ -381,3 +381,10 @@ What the two metrics mean:
   "Validation failed. Report not run." No crash.
 - GROUP BY + COUNT(*) = summary per group. Market breakdown:
   Hot 1, Warm 4, Cool 5, Cold 1. Seller's 3, Balanced 6, Buyer's 2.
+  Practice:
+- Looping over a dictionary gives the LABELS (zips), not the values.
+  Look the value up inside the loop: months = supply[zip_code]
+- Using a name before creating it = NameError.
+- Counter pattern: counter = 0 above the loop, counter += 1 inside the if,
+  print(counter) at the left edge after the loop.
+- SQL: COUNT(*) + WHERE counts one group: WHERE label = 'Warm' → 4
