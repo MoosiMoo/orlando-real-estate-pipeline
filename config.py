@@ -16,4 +16,8 @@ ZIP_NAMES = {
 
 REDFIN_CSV = "data/redfin_market_tracker_filtered.csv"
 
+REDFIN_DOWNLOAD = "data/redfin_download.csv"
+
+REDFIN_URL = "https://redfin-public-data.s3-us-west-2.amazonaws.com/redfin_market_tracker/zip_code_market_tracker.tsv000.gz"
+
 DATABASE = "data/market.db"

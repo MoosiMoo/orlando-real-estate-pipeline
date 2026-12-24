@@ -388,3 +388,28 @@ What the two metrics mean:
 - Counter pattern: counter = 0 above the loop, counter += 1 inside the if,
   print(counter) at the left edge after the loop.
 - SQL: COUNT(*) + WHERE counts one group: WHERE label = 'Warm' → 4
+### 12-23-26 | Dashboard + fresh Redfin data (guided)
+Dashboard:
+- build_dashboard.py reads the scores table and writes outputs/dashboard.html.
+- Build text with += in a loop, the same pattern as a counter.
+- Triple quotes f"""...""" = one string across many lines.
+- open(path, "w") writes a file (creates or replaces it). file.write(page).
+- CSS styles the page: "these things get these looks."
+- In an f-string, a real { or } must be doubled: {{ }}.
+- Inside a double-quoted string, use single quotes, or the string ends early.
+- LABEL_COLORS dictionary: label in, color out.
+- Dashboard runs inside the validation if, so bad data never makes a page.
+Fresh data:
+- The "Data through" line showed the data was 7 months old.
+- Redfin's old 1.5 GB file address now returns 403. Redfin rebuilt its Data
+  Center in 2026: download from a form (Zip Codes, Top 50 Metros, All Metrics,
+  Trends: None), save as data/redfin_download.csv each month.
+- New file: still Rolling 3 Months, so the / 3 supply fix stands. Redfin's own
+  MONTHS OF SUPPLY (4.6 for Oviedo) matches my formula (4.56).
+- Sale-to-list now comes as a percent (97.76). Divide by 100 to match my pipeline.
+- Redfin revises old months, so refresh the whole file, don't just add rows.
+- prepare_redfin.py: read download, keep my 11 zips (zip in ZIP_CODES),
+  build a new dictionary per row to rename columns, write with csv.DictWriter.
+- Pipeline: prepare → load → validate → report → dashboard.
+- Current market: no Hot zips, Oviedo #1 (71), Baldwin Park 98 → 63,
+  Kissimmee coldest (14), buyer's markets went from 2 to 4.
