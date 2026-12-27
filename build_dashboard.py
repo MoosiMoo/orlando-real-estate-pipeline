@@ -1,5 +1,7 @@
 import sqlite3
 from config import DATABASE
+import os
+
 
 LABEL_COLORS = {
     "Hot": "#c0392b",
@@ -42,7 +44,8 @@ th {{ background: #f2f2f2; }}
 </body>
 </html>
 """
-
+    os.makedirs("outputs", exist_ok=True)
+    
     with open("outputs/dashboard.html", "w") as file:
         file.write(page)
 

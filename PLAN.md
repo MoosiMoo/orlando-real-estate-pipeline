@@ -88,12 +88,19 @@ I can explain every line, and I understand why each piece exists.
 - Census data, distressed property data, AI summaries, ML classification.
 - Plan this once Phase 10 is done.
 
+- Done: Phases 0 to 3 and 5 to 10.
+- Phase 4 (pandas) skipped for now: used the csv module and SQL instead.
+- Pipeline: prepare → load → validate → report → dashboard.
+- V3 is on GitHub.
+- Next: Phase 11, the last phase. After that, V3 is complete.
+
 ## Current Status
 
 - Done: Phases 0 to 3 and 5 to 10.
 - Phase 4 (pandas) skipped for now: used the csv module and SQL instead.
 - Pipeline: prepare → load → validate → report → dashboard.
-- Next: put V3 on GitHub, then Phase 11.
+- V3 is on GitHub.
+- Next: Phase 11, the last phase. After that, V3 is complete.
 
 ## Learning Log
 
@@ -432,7 +439,7 @@ Fresh data:
 - Cleaned PLAN.md for the public repo (original backed up outside the repo).
 - README: what it does, how it works, how to run it, why I built it.
 - A file isn't on GitHub until it's added, committed AND pushed.
-### 12-27-26 | Fourth metric: days on market
+###  Fourth metric: days on market
 - A new metric travels through every step: prepare (clean_row + columns),
   load (CREATE TABLE + INSERT), report (function + score), scores table,
   dashboard (header + cell in the same position).
@@ -443,3 +450,4 @@ Fresh data:
 - Temperature is now the average of FOUR scores.
 - College Park (56 days, fastest of my 11) went from 46 Cool to 60 Warm.
   Downtown (96 days) is slowest. Oviedo still #1 (74), Kissimmee last (11).
+- Rewrote Phase 11 with a finish line. A plan without a "done when" never ends.
