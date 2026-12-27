@@ -16,30 +16,16 @@ I can explain every line, and I understand why each piece exists.
    `data_sources.md`, `database/schema.sql`.
 7. Start with 1 zip code, then grow to 11.
 
-## How a Session Works (60 minutes)
+## How a Session Works
 
-### Part 1: Build on my own (30 min)
-1. Warm-up blank rep (5 to 10 min): rebuild something I already built,
-   from a blank file, without looking.
-2. Claude gives the GOAL, not the steps.
-3. I plan first: write the steps as comments in plain English.
-4. I write it, run it, and check: "is this what I expected?"
-5. Claude only answers questions I ask.
-   If I'm stuck 5+ minutes, I ask for a HINT first, not the answer.
-   Hint ladder: point to the line > explain the idea > show the code.
-
-### Part 2: Understand what I did (30 min)
-1. Walk through my code line by line and explain it in my own words.
-2. Claude asks "why" questions: why this line here, what if I changed it,
-   what does this value hold right now.
-3. Trace one example by hand with real values.
-4. Review my mistakes from Part 1 and what each one teaches.
-5. Claude gives the log entry, I paste it, then ONE commit (code + log).
+1. Guided work: build the next pipeline feature step by step.
+2. Discussion: walk through what I built and why each piece works.
+3. Practice: short exercises on the new ideas, only if useful.
+4. Log entry first, then ONE commit with the code and the log together.
 
 ## Pace
-- 60-minute sessions, a few days a week. Short gaps beat long ones:
-  the 4-week break cost more than any hard concept.
-- Track time: clock starts at the top of Part 1.
+- Short, frequent sessions beat long gaps: the 4-week break cost more
+  than any hard concept.
 
 ## Phases
 
@@ -104,33 +90,38 @@ I can explain every line, and I understand why each piece exists.
 
 ## Current Status
 
-- Phase: 2 (mostly done), Phase 5 started
-- Next session: blank rep, then Phase 3: config.py
+- Done: Phases 0 to 3 and 5 to 10.
+- Phase 4 (pandas) skipped for now: used the csv module and SQL instead.
+- Pipeline: prepare → load → validate → report → dashboard.
+- Next: put V3 on GitHub, then Phase 11.
 
 ## Learning Log
 
-Add one entry per session: date, what I learned, and one question I still have.
+One entry per session: the date and what I learned, in my own words.
 
-| Date | Phase | What I learned (my words) | Open question |
-|---|---|---|---|
-### 9-24-26 | phase 0: 
-- each projects get its own venv allowing for its own versions of applications not colliding with another project.
-- venv stays out of git its machine specific, its huge, and its rebuildable. 
+### 9-24-26 | Phase 0: tools and setup
+- Each project gets its own venv, allowing its own versions of packages without colliding with another project.
+- venv stays out of git: it's machine specific, it's huge, and it's rebuildable.
 - Every new terminal window starts deactivated
     go to folder and source venv/bin/activate
 - git add - adds files for snapshot
-- git commit -m " ..." - add your message decribing what changed in that snapshot
+- git commit -m " ..." - add your message describing what changed in that snapshot
 - A label (the name of the setting): user.name
-- A value (what you're setting it to): "Tylice"   
-| phase 1: variables 
-- Python had an error but did not give one, most dangerous kinds of errors. 
-    Python a comma separates values so for median price 450000 should be written as so without comma
-- when i did the math for price per sqft, i had them flipped and saw the output made no sense and flipped it automatically.
-- In this phase also learned that using zip codes as strings is important. Math is never done with it is a label not a number. 
-    Boston zip code 02134 would lose leading zero throwing an error.
-9-27-26 the code :.2f formats numbers to show 2 decimals, :, adds thousands commas both being for display only if you use those it will not change the value just the display my pipeline depends on a specific rule in relation
-  do all math with full values and round only at the end for display
-Why does this machine care if i have an open question? this log is already alot it feels like. just my temporary feelings
+- A value (what you're setting it to): "Tylice"
+
+### 9-24-26 | Phase 1: variables
+- Python had an error but did not show one: the most dangerous kind of error.
+    In Python a comma separates values, so a median price should be written 450000, without the comma.
+- When I did the math for price per sqft, I had it flipped, saw the output made no sense, and flipped it back.
+- Zip codes should be strings. Math is never done with them: a zip is a label, not a number.
+    Boston's 02134 would lose its leading zero as a number.
+
+### 9-27-26 | Phase 1: strings
+- :.2f shows 2 decimals and :, adds thousands commas. Both are display only:
+  they change how the value looks, not the value itself.
+- My pipeline depends on this rule: do all math with full values, and round
+  only at the end, for display.
+
 ### 9-28-26 | Phase 1: lists, loops, if, functions (checkpoint)
 - A loop reads like English: "for each ONE in MANY." The name after `for`
   is one item. The name after `in` is the whole list.
@@ -163,7 +154,8 @@ Why does this machine care if i have an open question? this log is already alot 
 - `def` only stores the recipe. Nothing runs until the function is called.
 - `return` exits the function right away. Put it after the loop, not inside it.
 - Turned it into yoy_change(rows, zip_code) and looped over all 11 zips.
-  Up: 32814 +26.9%, 32789 +18.9%, 32801 +13.5%, 34747 +5.2%. Oviedo -11.8%.                        
+  Up: 32814 +26.9%, 32789 +18.9%, 32801 +13.5%, 34747 +5.2%. Oviedo -11.8%.
+
 ### 10-1-26 | Phase 3 + 5: config.py, second metric (2:03 to 2:36 PM, 33 min)
 - Blank rep #3: filter + append written clean. Append the whole row, not one field.
 - config.py at the project root holds shared settings (ZIP_CODES, REDFIN_CSV).
@@ -177,6 +169,7 @@ Why does this machine care if i have an open question? this log is already alot 
   Fix: inventory / (homes_sold / 3). V1 had this wrong.
 - Know what every column means before trusting math on it.
 - File layout: imports, load data, functions, then the loop at the bottom.
+
 What the two metrics mean:
 - YoY price change: is the median sale price higher or lower than the same
   month last year? + = prices rising, - = prices falling. Bigger number =
@@ -187,7 +180,8 @@ What the two metrics mean:
 - Together: if they agree (Baldwin Park: +26.9%, 1.8 mo) the signal is strong.
   If they disagree (Downtown: +13.5%, 8.1 mo) dig deeper first.
   Supply often moves first, and prices follow.
-  ### 10-28-26 | Re-entry after 4 weeks (1:04 to 1:36 PM, 32 min)
+
+### 10-28-26 | Re-entry after 4 weeks (1:04 to 1:36 PM, 32 min)
 - Blank rep #4: count_sales(sales, zip_code). Filter + append inside a
   function, return len(matches) after the loop.
 - Read a value OUT of a row: row_zip = sale["zip_code"].
@@ -196,6 +190,7 @@ What the two metrics mean:
 - A bare `return` hands back None. Return the actual value.
 - Calculating isn't showing. Nothing appears without a print.
 - Rusty after the break, but the placement (where lines go) held up.
+
 ### 11-2-26 | Phase 5: helper function + third metric (3:26 to 3:50 PM)
 - Duplicate code = two places to fix bugs. Moved filter + sort into
   get_zip_rows(rows, zip_code), which returns the LIST (not len).
@@ -206,7 +201,8 @@ What the two metrics mean:
 - f-string: one quote after f, one before ). An extra " closes it early.
 - Every zip is under 100% sale-to-list. Downtown 94.9% + 8.1 months supply
   says buyer's market, so its +13.5% price jump is likely sales mix.
-  ### 11-7-26 | Phase 6: SQLite (3:17 to 3:49 PM, 32 min)
+
+### 11-7-26 | Phase 6: SQLite (3:17 to 3:49 PM, 32 min)
 - A database is a file of tables. SQLite is built into Python: import sqlite3
 - conn = sqlite3.connect("file.db") opens it (creates it if missing).
 - CREATE TABLE IF NOT EXISTS name (col TYPE, ...): TEXT for text, REAL for decimals.
@@ -218,6 +214,7 @@ What the two metrics mean:
 - SQLite returns rows as tuples: (2,). Use [0] to get the number.
 - Placeholders: VALUES (?, ?, ?) plus a tuple of values. Never glue SQL strings.
 - Loaded all 1,881 Redfin rows into data/market.db. Count matched the CSV.
+
 ### 11-9-26 | Phase 6: SQL sorting + placeholders (7:01 to 7:37 PM, 36 min)
 - SELECT col1, col2 picks specific columns instead of *.
 - ORDER BY col DESC = sort newest first. LIMIT 1 = keep one row.
@@ -230,6 +227,7 @@ What the two metrics mean:
   "'NoneType' object is not subscriptable."
 - Calling a function isn't printing it. Store the result, then print.
 - yoy_change_sql(conn, zip_code) matches my Python results for all 3 zips.
+
 ### 11-10-26 | Phase 6 + 7: pipeline files + first validation (3:47 to 4:16 PM)
 - Added DATABASE = "data/market.db" to config.py.
 - load_redfin.py: real pipeline step at the root. One job: CSV into database.
@@ -244,7 +242,8 @@ What the two metrics mean:
   All 11 zips OK with 171 rows.
 - Don't reuse a name for something else: storing the query in ZIP_CODES
   wiped out my zip list. Query goes INSIDE the loop, once per zip.
-  ### 11-12-26 | Phase 7: date validation + breaking it on purpose (29 min)
+
+### 11-12-26 | Phase 7: date validation + breaking it on purpose (29 min)
 - Dates are stored YYYY-MM-DD. Excel only DISPLAYS them as month/day/year.
   Never save the CSV from Excel (it can rewrite dates and drop zip zeros).
 - MAX(period_start) = newest month, since YYYY-MM-DD sorts as time order.
@@ -260,6 +259,7 @@ What the two metrics mean:
   it: 170 rows, BEHIND. Reloaded with load_redfin.py and everything was back to OK.
 - market.db is DERIVED (rebuildable from the CSV). Source-of-truth databases
   (banks, MLS) can't be rebuilt, which is why they need backups.
+
 ### 11-16-26 | Phase 8: min-max scoring (36 min, one pause)
 - Metrics have different units (%, months), so you can't add them.
   Min-max scaling puts each on 0 to 100 first.
@@ -274,6 +274,7 @@ What the two metrics mean:
 - Two loops: loop 1 collects every zip's YoY, then find low/high,
   then loop 2 scores each zip. You can't know min/max until you've seen them all.
 - Scores are RELATIVE to my 11 zips. 100 = best of this group, not nationally.
+
 ### 11-18-26 | Phase 8: three scores + market temperature (3:07 to 3:34 PM, 27 min)
 - Score direction matters. Higher YoY and sale-to-list = hotter.
   LOWER supply = hotter, so flip it: 100 - min_max_score(...)
@@ -287,6 +288,7 @@ What the two metrics mean:
 - Temperature = average of the three scores (equal weights, a choice I made).
 - Hottest: Baldwin Park 98. Coldest: Downtown 22. Oviedo has the worst YoY
   but is third-hottest overall, so one metric can mislead.
+
 ### 11-19-26 | Phase 9: first tests with pytest (6:43 to 7:13 AM, 30 min)
 - A test is code that checks my code: known inputs, known right answer.
 - Moved min_max_score into scoring.py so tests can import just the function
@@ -303,7 +305,8 @@ What the two metrics mean:
 - Decimals aren't exact. Use round(x, 1) == 8.3, not x == 8.3.
 - Test the function with fixed numbers, not the report. Report numbers change
   with new data; the formula shouldn't.
-  ### 11-22-26 | Phase 10: one-command pipeline (9:01 to 9:21 AM, 20 min)
+
+### 11-22-26 | Phase 10: one-command pipeline (9:01 to 9:21 AM, 20 min)
 - Wrapped each pipeline file's working code in def run():
   Imports stay at the top. Existing functions stay outside run().
 - if __name__ == "__main__": run() at the left edge, bottom of the file.
@@ -317,8 +320,8 @@ What the two metrics mean:
 - python3 run_pipeline.py runs everything in order. Same results as by hand.
 - A -journal file next to a .db = an interrupted write. SQLite cleans it up
   on the next run, and my database is rebuildable anyway.
-  ### 11-27-26 | Saving scores + market labels (5:25 to 5:54 PM, 29 min)
-- New session order: guided work first, then discuss, then practice only if useful.
+
+### 11-27-26 | Saving scores + market labels (5:25 to 5:54 PM, 29 min)
 - Kept the connection open for all of run(). commit() and close() go ONCE,
   after the loop (4 spaces). Inside the loop, close() ran after zip #1 and
   the next round failed: "Cannot operate on a closed database."
@@ -336,7 +339,8 @@ What the two metrics mean:
   since that's where >= vs > matters.
 - A failing test caught the code (75) and the test (70) disagreeing.
   Decide which one is right before changing either.
-  ### 12-1-26 | Practice: supply_label with elif
+
+### 12-1-26 | Practice: supply_label with elif
 - supply_label(months): under 3 Seller's market, 3 to 6 Balanced,
   over 6 Buyer's market.
 - `x > 4 < 6` doesn't mean "between 4 and 6." Python reads it as
@@ -349,7 +353,8 @@ What the two metrics mean:
   three scores), so it takes a score. Supply cutoffs are months, so it takes
   months. The supply SCORE is flipped and relative, so Baldwin Park's 100
   would wrongly come out Buyer's market.
-  ### 12-?-26 | Data date + market_type + named INSERT (guided 6:22 to 6:30)
+
+### 12-1-26 | Data date + market_type + named INSERT (guided 6:22 to 6:30)
 - Report header shows the newest data month (MAX(period_start)), so readers
   know WHEN the numbers are from. Never assume data is current.
 - as_of column saves that date in the scores table. Found once before the
@@ -363,7 +368,8 @@ What the two metrics mean:
 - Features come from asking "what would a client ask?" first, code second.
   My question: "What city is that zip code?" → next: zip-to-neighborhood
   dictionary in config.py.
-  ### 12-4-26 | Neighborhood names + validation gate (guided 12:45 to 1:13 PM)
+
+### 12-4-26 | Neighborhood names + validation gate (guided 12:45 to 1:13 PM)
 - ZIP_NAMES dictionary in config.py: "32827": "Lake Nona", etc.
   ZIP_NAMES[zip_code] = label in, value out (same as row["zip_code"]).
 - Added the name to the report line and the scores table (neighborhood TEXT).
@@ -371,7 +377,7 @@ What the two metrics mean:
 - KeyError = asked a dictionary for a label it doesn't have.
 - `in` asks without crashing: "32765" in ZIP_NAMES → True/False.
 - Third check in validate.py: every zip in ZIP_CODES has a name.
-- #at the start of a line = comment, Python ignores it. Handy for
+- # at the start of a line = comment, Python ignores it. Handy for
   switching a line off to test.
 - Validation is now a GATE: problems += 1 inside each trouble branch,
   return problems == 0. run_pipeline only runs the report if it's True.
@@ -381,13 +387,15 @@ What the two metrics mean:
   "Validation failed. Report not run." No crash.
 - GROUP BY + COUNT(*) = summary per group. Market breakdown:
   Hot 1, Warm 4, Cool 5, Cold 1. Seller's 3, Balanced 6, Buyer's 2.
-  Practice:
+
+Practice:
 - Looping over a dictionary gives the LABELS (zips), not the values.
   Look the value up inside the loop: months = supply[zip_code]
 - Using a name before creating it = NameError.
 - Counter pattern: counter = 0 above the loop, counter += 1 inside the if,
   print(counter) at the left edge after the loop.
 - SQL: COUNT(*) + WHERE counts one group: WHERE label = 'Warm' → 4
+
 ### 12-23-26 | Dashboard + fresh Redfin data (guided)
 Dashboard:
 - build_dashboard.py reads the scores table and writes outputs/dashboard.html.
