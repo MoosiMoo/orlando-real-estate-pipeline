@@ -17,7 +17,7 @@ def run():
     rows_html = ""
     for row in scores:
         color = LABEL_COLORS[row["label"]]
-        rows_html += f"<tr><td>{row['neighborhood']}</td><td>{row['zip_code']}</td><td>{row['temperature']:.0f}</td><td style='color: {color}; font-weight: bold;'>{row['label']}</td><td>{row['market_type']}</td></tr>\n"
+        rows_html += f"<tr><td>{row['neighborhood']}</td><td>{row['zip_code']}</td><td>{row['temperature']:.0f}</td><td>{row['days_on_market']:.0f}</td><td style='color: {color}; font-weight: bold;'>{row['label']}</td><td>{row['market_type']}</td></tr>\n"
 
     as_of = scores[0]["as_of"]
 
@@ -36,7 +36,7 @@ th {{ background: #f2f2f2; }}
 <h1>Orlando Market Dashboard</h1>
 <p>Data through {as_of}</p>
 <table>
-<tr><th>Neighborhood</th><th>Zip</th><th>Temp</th><th>Label</th><th>Market</th></tr>
+<tr><th>Neighborhood</th><th>Zip</th><th>Temp</th><th>Days on Market</th><th>Label</th><th>Market</th></tr>
 {rows_html}
 </table>
 </body>

@@ -17,11 +17,12 @@ def run():
                 "active_inventory": row["INVENTORY"],
                 "homes_sold": row["HOMES SOLD"],
                 "sale_to_list_ratio": float(row["AVERAGE SALE TO LIST RATIO (%)"]) / 100,
+                "days_on_market": row["MEDIAN DAYS ON MARKET (DAYS)"],
             }
             clean_rows.append(clean_row)
 
     columns = ["zip_code", "period_start", "median_sale_price",
-               "active_inventory", "homes_sold", "sale_to_list_ratio"]
+               "active_inventory", "homes_sold", "sale_to_list_ratio", "days_on_market"]
 
     with open(REDFIN_CSV, "w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=columns)

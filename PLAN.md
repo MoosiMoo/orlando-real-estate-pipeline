@@ -421,3 +421,25 @@ Fresh data:
 - Pipeline: prepare → load → validate → report → dashboard.
 - Current market: no Hot zips, Oviedo #1 (71), Baldwin Park 98 → 63,
   Kissimmee coldest (14), buyer's markets went from 2 to 4.
+  ### 12-27-26 | V3 on GitHub + README
+- New repo for V3 (MoosiMoo/orlando-real-estate-pipeline), public.
+  V0 stays as the "before," so prototype → rebuild tells the story.
+- Created the repo EMPTY (no README/.gitignore/license), since my local
+  repo already has its history. Hash algorithm SHA-1, to match my local repo.
+- git remote add origin <url> connects my repo to GitHub.
+  git push -u origin main uploads it. After that, plain git push works.
+- .gitignore kept data, database, venv and outputs off GitHub. Only code went up.
+- Cleaned PLAN.md for the public repo (original backed up outside the repo).
+- README: what it does, how it works, how to run it, why I built it.
+- A file isn't on GitHub until it's added, committed AND pushed.
+### 12-27-26 | Fourth metric: days on market
+- A new metric travels through every step: prepare (clean_row + columns),
+  load (CREATE TABLE + INSERT), report (function + score), scores table,
+  dashboard (header + cell in the same position).
+- clean_row and the columns list must match, or DictWriter complains.
+- days_on_market(rows, zip_code): same shape as sale_to_list, using the helper.
+- Fewer days = homes sell faster = hotter, so flip it like supply:
+  dom_score = 100 - min_max_score(dom, dom_low, dom_high)
+- Temperature is now the average of FOUR scores.
+- College Park (56 days, fastest of my 11) went from 46 Cool to 60 Warm.
+  Downtown (96 days) is slowest. Oviedo still #1 (74), Kissimmee last (11).
